@@ -4,14 +4,14 @@
   padding: 1.5rem 0 3rem;
 }
 
-.landing__header {
+.game-page__header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 2rem;
+  margin-bottom: 1rem;
 }
 
-.landing__brand {
+.game-page__brand {
   margin: 0;
   font-size: 1.1rem;
   font-weight: 800;
@@ -19,13 +19,28 @@
   text-transform: uppercase;
 }
 
-.landing__nav {
-  justify-content: flex-end;
+.game-page__title-link {
+  color: inherit;
+  text-decoration: none;
 }
 
-.landing__nav a {
+.game-page__header-right {
+  display: flex;
+  align-items: center;
+}
+
+.game-page__auth-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.game-page__auth-link {
   color: var(--color-ink-strong);
   text-decoration: none;
+  border-bottom: 1px solid var(--color-line-strong);
+  background: transparent;
 }
 
 .landing__hero {
@@ -43,7 +58,7 @@
 
 .landing h1 {
   margin: 0.7rem 0;
-  font-size: clamp(2rem, 5vw, 3.3rem);
+  font-size: clamp(2rem, 4vw, 3rem);
   line-height: 1.04;
 }
 
@@ -96,37 +111,33 @@
   background: rgba(0, 82, 204, 0.08);
 }
 
-.landing__profile {
-  margin: 0.9rem 0;
-}
-
-.landing__input {
-  width: 100%;
-  border: 1px solid var(--color-line-strong);
-  border-radius: 12px;
-  font: inherit;
-  padding: 0.65rem 0.8rem;
-  color: var(--color-ink-strong);
-  background: var(--color-panel);
-}
-
-.landing__input::placeholder {
-  color: var(--color-ink-soft);
-}
-
-.landing__input:focus-visible {
-  outline: 3px solid var(--color-focus);
-  outline-offset: 1px;
-}
-
 .landing__auth-note {
   margin: 0 0 0.9rem;
   color: var(--color-ink-soft);
 }
 
+.landing__footer {
+  border-top: 1px solid var(--color-line);
+  margin-top: 2rem;
+  padding-top: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 0.85rem;
+  color: var(--color-ink-soft);
+  font-size: 0.9rem;
+}
+
+.landing__footer a {
+  color: inherit;
+}
+
 @media (max-width: 840px) {
   .landing {
     padding-top: 1rem;
+  }
+
+  .game-page__header {
+    align-items: center;
   }
 
   .landing__grid {

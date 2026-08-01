@@ -7,18 +7,18 @@ import "./SessionSummary.css";
 
 interface SessionSummaryProps {
   className?: string;
-  locale: "es" | "en";
+  locale: "es" | "en" | "fr" | "de" | "it";
 }
 
-function getAuthPath(locale: "es" | "en") {
+function getAuthPath(locale: "es" | "en" | "fr" | "de" | "it") {
   return `/${locale}/auth`;
 }
 
-function getProfilePath(locale: "es" | "en") {
+function getProfilePath(locale: "es" | "en" | "fr" | "de" | "it") {
   return locale === "es" ? `/${locale}/perfil` : `/${locale}/profile`;
 }
 
-function getOnboardingPath(locale: "es" | "en") {
+function getOnboardingPath(locale: "es" | "en" | "fr" | "de" | "it") {
   return `/${locale}/onboarding`;
 }
 

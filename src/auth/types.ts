@@ -1,6 +1,7 @@
 import type { Session, User } from "@supabase/supabase-js";
 
 import type { SaveUserProfileInput, UserProfile } from "@/auth/profile";
+import type { SupportedLanguage } from "@/i18n";
 
 export type AuthState =
   | "loading"
@@ -26,6 +27,7 @@ export interface AuthContextValue {
   requestPasswordReset: (email: string, redirectTo?: string) => Promise<void>;
   updatePassword: (password: string) => Promise<void>;
   signOut: () => Promise<void>;
+  updatePreferredLocale: (locale: SupportedLanguage) => Promise<void>;
   saveProfile: (input: SaveUserProfileInput) => Promise<void>;
   refreshProfile: () => Promise<void>;
   isAuthenticated: boolean;

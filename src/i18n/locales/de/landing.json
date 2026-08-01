@@ -1,0 +1,30 @@
+{
+  "hero": {
+    "eyebrow": "Mathe-Spiele für schnelles Denken",
+    "title": "Trainieren Sie Rechnen und Logik mit kurzen Herausforderungen",
+    "subtitle": "arithmetix verbindet Spiele gegen die Uhr mit einem Lernmodus ohne Zeitdruck, damit Lernende im eigenen Tempo besser werden."
+  },
+  "highlights": {
+    "title": "So funktioniert es",
+    "items": {
+      "clock": {
+        "title": "Gegen die Uhr",
+        "text": "Schnelle Runden, die Reaktionsgeschwindigkeit und Genauigkeit schärfen."
+      },
+      "learn": {
+        "title": "Lernmodus",
+        "text": "Die gleiche Mechanik, kein Timer, und volle Konzentration auf das Verständnis jedes Schritts."
+      },
+      "cloud": {
+        "title": "Cloud-Bestenliste",
+        "text": "Speichern Sie Ergebnisse mit Google und vergleichen Sie Ihren Fortschritt pro Spiel."
+      }
+    }
+  },
+  "featured": {
+    "title": "Erste Spiele",
+    "integer": "Operationen mit ganzen Zahlen",
+    "equations": "Einfache Gleichungen",
+    "order": "Reihenfolge der Operationen"
+  }
+}

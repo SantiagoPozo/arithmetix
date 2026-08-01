@@ -1,0 +1,90 @@
+{
+  "navigation": {
+    "label": "Hauptnavigation des Spiels",
+    "home": "Startseite",
+    "welcome": "Nutzer: {{name}}"
+  },
+  "timer": {
+    "title": "Countdown",
+    "secondsLabel": "Sekunden",
+    "start": "Spielen"
+  },
+  "workspace": {
+    "answerLabel": "Ihre Antwort",
+    "answerPlaceholder": "Geben Sie Ihr Ergebnis ein",
+    "submit": "Senden",
+    "scoreLabel": "Punktestand: {{score}}"
+  },
+  "status": {
+    "ready": "Bereit zum Start",
+    "running": "Herausforderung läuft ({{remaining}} s)",
+    "timeUp": "Zeit abgelaufen. Drücken Sie Start für eine neue Runde."
+  },
+  "feedback": {
+    "waiting": "Drücken Sie auf Start, um die Herausforderung zu beginnen.",
+    "invalid": "Geben Sie eine gültige Zahl als Antwort ein.",
+    "correct": "Richtig. +1 Punkt.",
+    "incorrect": "Falsch. -2 Punkte. Erwartetes Ergebnis: {{solution}}"
+  },
+  "scoreboard": {
+    "title": "Punktestand",
+    "score": "Punkte",
+    "level": "Level",
+    "stage": "Stufe",
+    "correct": "Richtig",
+    "wrong": "Falsch",
+    "session": {
+      "title": "Ihre Sitzung",
+      "summary": "{{points}} Punkte in {{games}} Spielen.",
+      "best": "Bester Punktestand: {{points}} Punkte.",
+      "levelStage": "Level {{level}}, Stufe {{stage}}"
+    }
+  },
+  "operations": {
+    "title": "Operationsbericht",
+    "printAriaLabel": "Operationsbericht drucken",
+    "correctAriaLabel": "Korrekte Antwort",
+    "showButton": "Operationen anzeigen",
+    "hideButton": "Operationen ausblenden",
+    "empty": "In dieser Runde wurden noch keine Operationen erfasst.",
+    "columns": {
+      "expression": "Ausdruck",
+      "submitted": "Ihre Antwort",
+      "expected": "Korrekte Antwort",
+      "points": "Punkte"
+    }
+  },
+  "summary": {
+    "ariaLabel": "Spielzusammenfassung",
+    "lead": "Sie haben {{score}} Punkte erreicht.",
+    "stageUp": "Sie steigen eine Stufe auf.",
+    "stageAndLevelUp": "Sie steigen bei Stufe und Level auf.",
+    "gamesPlayed": "Gespielte Partien:",
+    "accumulatedScore": "Gesammelte Punkte:",
+    "monthlyGamesPlayed": "Partien diesen Monat:",
+    "highScore": "Bestes Ergebnis:",
+    "playAgain": "Nochmal spielen",
+    "close": "Schließen"
+  },
+  "footer": {
+    "copyright": "Copyright arithmetix",
+    "license": "CC BY-NC-SA 4.0"
+  },
+  "pages": {
+    "integer": {
+      "title": "Operationen mit ganzen Zahlen",
+      "subtitle": "Üben Sie Additionen, Subtraktionen, Multiplikationen und Divisionen mit ganzen Zahlen.",
+      "expression": "-8 + 3\\times(5 - 2)"
+    },
+    "equations": {
+      "title": "Einfache Gleichungen",
+      "subtitle": "Lösen Sie lineare Gleichungen und überprüfen Sie Ihr Vorgehen.",
+      "expression": "2x - 7 = 11"
+    },
+    "order": {
+      "title": "Reihenfolge der Operationen",
+      "subtitle": "Werten Sie Ausdrücke unter Beachtung von Klammern, Potenzen und Operatorpriorität aus.",
+      "expression": "6 + 2^2\\times(9 - 5)"
+    }
+  }
+}

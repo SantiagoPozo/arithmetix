@@ -1,0 +1,30 @@
+{
+  "hero": {
+    "eyebrow": "Giochi matematici per pensare velocemente",
+    "title": "Allena calcolo e logica con sfide brevi",
+    "subtitle": "arithmetix combina giochi contro il tempo e una modalità di apprendimento senza timer per migliorare al proprio ritmo."
+  },
+  "highlights": {
+    "title": "Come funziona",
+    "items": {
+      "clock": {
+        "title": "Contro il tempo",
+        "text": "Turni rapidi pensati per migliorare velocità di risposta e precisione."
+      },
+      "learn": {
+        "title": "Modalità apprendimento",
+        "text": "La stessa meccanica, senza timer, per concentrarsi sulla comprensione di ogni passaggio."
+      },
+      "cloud": {
+        "title": "Classifica cloud",
+        "text": "Salva i punteggi con Google e confronta i tuoi progressi per gioco."
+      }
+    }
+  },
+  "featured": {
+    "title": "Primi giochi",
+    "integer": "Operazioni con interi",
+    "equations": "Equazioni semplici",
+    "order": "Ordine delle operazioni"
+  }
+}

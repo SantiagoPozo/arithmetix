@@ -1,0 +1,30 @@
+{
+  "hero": {
+    "eyebrow": "Jeux de maths pour penser vite",
+    "title": "Entraînez le calcul et la logique avec des défis courts",
+    "subtitle": "arithmetix combine des jeux contre la montre et un mode apprentissage sans chronomètre pour progresser à son rythme."
+  },
+  "highlights": {
+    "title": "Comment ça marche",
+    "items": {
+      "clock": {
+        "title": "Contre la montre",
+        "text": "Des manches rapides conçues pour améliorer la vitesse de réponse et la précision."
+      },
+      "learn": {
+        "title": "Mode apprentissage",
+        "text": "La même mécanique, sans chronomètre, pour se concentrer sur la compréhension de chaque étape."
+      },
+      "cloud": {
+        "title": "Classement cloud",
+        "text": "Enregistrez vos scores avec Google et comparez votre progression par jeu."
+      }
+    }
+  },
+  "featured": {
+    "title": "Premiers jeux",
+    "integer": "Opérations sur les entiers",
+    "equations": "Équations simples",
+    "order": "Ordre des opérations"
+  }
+}

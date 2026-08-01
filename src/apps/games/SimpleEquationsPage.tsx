@@ -1,7 +1,8 @@
 import { GamePracticePage } from "@/apps/games/GamePracticePage";
+import type { SupportedLanguage } from "@/i18n";
 
 interface SimpleEquationsPageProps {
-  locale: "es" | "en";
+  locale: SupportedLanguage;
 }
 
 export function SimpleEquationsPage({ locale }: SimpleEquationsPageProps) {

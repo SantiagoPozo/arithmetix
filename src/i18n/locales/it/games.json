@@ -1,0 +1,90 @@
+{
+  "navigation": {
+    "label": "Navigazione principale del gioco",
+    "home": "Home",
+    "welcome": "Utente: {{name}}"
+  },
+  "timer": {
+    "title": "Conto alla rovescia",
+    "secondsLabel": "Secondi",
+    "start": "Gioca"
+  },
+  "workspace": {
+    "answerLabel": "La tua risposta",
+    "answerPlaceholder": "Scrivi il risultato",
+    "submit": "Invia",
+    "scoreLabel": "Punteggio: {{score}}"
+  },
+  "status": {
+    "ready": "Pronto a iniziare",
+    "running": "Sfida in corso ({{remaining}} s)",
+    "timeUp": "Tempo scaduto. Premi avvia per una nuova manche."
+  },
+  "feedback": {
+    "waiting": "Premi avvia per iniziare la sfida.",
+    "invalid": "Inserisci una risposta numerica valida.",
+    "correct": "Corretto. +1 punto.",
+    "incorrect": "Errato. -2 punti. Risultato atteso: {{solution}}"
+  },
+  "scoreboard": {
+    "title": "Tabellone",
+    "score": "Punteggio",
+    "level": "Livello",
+    "stage": "Fase",
+    "correct": "Corrette",
+    "wrong": "Sbagliate",
+    "session": {
+      "title": "La tua sessione",
+      "summary": "{{points}} punti in {{games}} partite.",
+      "best": "Punteggio migliore: {{points}} punti.",
+      "levelStage": "Livello {{level}}, Fase {{stage}}"
+    }
+  },
+  "operations": {
+    "title": "Report operazioni",
+    "printAriaLabel": "Stampa report operazioni",
+    "correctAriaLabel": "Risposta corretta",
+    "showButton": "Mostra operazioni",
+    "hideButton": "Nascondi operazioni",
+    "empty": "Nessuna operazione registrata in questa manche.",
+    "columns": {
+      "expression": "Espressione",
+      "submitted": "La tua risposta",
+      "expected": "Risposta corretta",
+      "points": "Punteggio"
+    }
+  },
+  "summary": {
+    "ariaLabel": "Riepilogo della partita",
+    "lead": "Hai totalizzato {{score}} punti.",
+    "stageUp": "Sali di fase.",
+    "stageAndLevelUp": "Sali di fase e di livello.",
+    "gamesPlayed": "Partite giocate:",
+    "accumulatedScore": "Punti accumulati:",
+    "monthlyGamesPlayed": "Partite di questo mese:",
+    "highScore": "Punteggio migliore:",
+    "playAgain": "Gioca ancora",
+    "close": "Chiudi"
+  },
+  "footer": {
+    "copyright": "Copyright arithmetix",
+    "license": "CC BY-NC-SA 4.0"
+  },
+  "pages": {
+    "integer": {
+      "title": "Operazioni con interi",
+      "subtitle": "Esercitati con addizioni, sottrazioni, moltiplicazioni e divisioni con numeri interi.",
+      "expression": "-8 + 3\\times(5 - 2)"
+    },
+    "equations": {
+      "title": "Equazioni semplici",
+      "subtitle": "Risolvi equazioni di primo grado e verifica il tuo ragionamento.",
+      "expression": "2x - 7 = 11"
+    },
+    "order": {
+      "title": "Ordine delle operazioni",
+      "subtitle": "Valuta le espressioni rispettando parentesi, potenze e priorità degli operatori.",
+      "expression": "6 + 2^2\\times(9 - 5)"
+    }
+  }
+}

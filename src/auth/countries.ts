@@ -1,3 +1,5 @@
+import type { SupportedLanguage } from "@/i18n";
+
 const COUNTRY_CODES = [
   "AD",
   "AE",
@@ -259,13 +261,18 @@ export function isValidCountryCode(value: string) {
   return COUNTRY_CODES.includes(value as (typeof COUNTRY_CODES)[number]);
 }
 
-export function getCountryOptions(locale: "es" | "en"): CountryOption[] {
-  const displayNames = new Intl.DisplayNames([locale], { type: "region" });
+export function getCountryOptions(locale: SupportedLanguage): CountryOption[] {
+  const displayLocale = locale === "es" ? "es" : "en";
+  const displayNames = new Intl.DisplayNames([displayLocale], {
+    type: "region",
+  });
 
   return [...COUNTRY_CODES]
     .map((code) => ({
       code,
       label: displayNames.of(code) ?? code,
     }))
-    .sort((left, right) => left.label.localeCompare(right.label, locale));
+    .sort((left, right) =>
+      left.label.localeCompare(right.label, displayLocale),
+    );
 }

@@ -1,3 +1,5 @@
+import type { SupportedLanguage } from "@/i18n";
+
 export interface UserProfileRecord {
   id: string;
   alias: string;
@@ -6,6 +8,7 @@ export interface UserProfileRecord {
   city: string | null;
   bio: string | null;
   school_name: string | null;
+  preferred_locale: string | null;
   created_at: string;
   updated_at: string;
 }
@@ -18,6 +21,7 @@ export interface UserProfile {
   city: string | null;
   bio: string | null;
   schoolName: string | null;
+  preferredLocale: SupportedLanguage | null;
   createdAt: string;
   updatedAt: string;
 }
@@ -40,6 +44,7 @@ export function mapUserProfile(record: UserProfileRecord): UserProfile {
     city: record.city,
     bio: record.bio,
     schoolName: record.school_name,
+    preferredLocale: record.preferred_locale as SupportedLanguage | null,
     createdAt: record.created_at,
     updatedAt: record.updated_at,
   };

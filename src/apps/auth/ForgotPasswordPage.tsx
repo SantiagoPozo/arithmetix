@@ -5,12 +5,13 @@ import { Link } from "react-router-dom";
 import { useAuth } from "@/auth/useAuth";
 import { Button } from "@/components/common/Button";
 import { Container } from "@/components/common/Container";
+import type { SupportedLanguage } from "@/i18n";
 import { useI18n } from "@/i18n/useI18n";
 
 import "./AuthPage.css";
 
 interface ForgotPasswordPageProps {
-  locale: "es" | "en";
+  locale: SupportedLanguage;
 }
 
 export function ForgotPasswordPage({ locale }: ForgotPasswordPageProps) {

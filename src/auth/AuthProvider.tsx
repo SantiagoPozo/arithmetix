@@ -10,6 +10,7 @@ import {
   type UserProfile,
 } from "@/auth/profile";
 import type { AppUser, AuthContextValue, AuthState } from "@/auth/types";
+import type { SupportedLanguage } from "@/i18n";
 import { supabase } from "@/supabase";
 
 interface AuthProviderProps {
@@ -31,7 +32,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     const { data, error: profileError } = await supabase
       .from("profiles")
       .select(
-        "id, alias, birth_year, country_code, city, bio, school_name, created_at, updated_at",
+        "id, alias, birth_year, country_code, city, bio, school_name, preferred_locale, created_at, updated_at",
       )
       .eq("id", userId)
       .maybeSingle();
@@ -362,13 +363,36 @@ export function AuthProvider({ children }: AuthProviderProps) {
         onConflict: "id",
       })
       .select(
-        "id, alias, birth_year, country_code, city, bio, school_name, created_at, updated_at",
+        "id, alias, birth_year, country_code, city, bio, school_name, preferred_locale, created_at, updated_at",
       )
       .single();
 
     if (saveError) {
       setProfileState(profile ? "ready" : "missing");
       throw saveError;
+    }
+
+    setProfile(mapUserProfile(data));
+    setProfileState("ready");
+    setError(null);
+  };
+
+  const updatePreferredLocale = async (locale: SupportedLanguage) => {
+    if (!user) {
+      return;
+    }
+
+    const { data, error: updateError } = await supabase
+      .from("profiles")
+      .update({ preferred_locale: locale })
+      .eq("id", user.id)
+      .select(
+        "id, alias, birth_year, country_code, city, bio, school_name, preferred_locale, created_at, updated_at",
+      )
+      .single();
+
+    if (updateError) {
+      throw updateError;
     }
 
     setProfile(mapUserProfile(data));
@@ -400,6 +424,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
       requestPasswordReset,
       updatePassword,
       signOut,
+      updatePreferredLocale,
       saveProfile,
       refreshProfile,
       isAuthenticated: state === "authenticated",

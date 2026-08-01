@@ -1,75 +1,69 @@
-# React + TypeScript + Vite
+# Arithmetix
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Math practice games for secondary-school students. Built with React + TypeScript + Vite and backed by Supabase.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **React 19** + **TypeScript** (strict) — feature-first `src/apps/` layout
+- **Vite** — dev server + production build
+- **react-i18next** — locale dictionaries under `src/i18n/locales/<locale>/<namespace>.json`
+- **Supabase** — auth (Google OAuth), user profiles, and game progression storage
 
-## React Compiler
+## Development
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
+npm run dev       # start dev server
+npm run build     # type-check + production build
+npm run lint      # ESLint
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Path alias `@/` resolves to `src/`.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Progression System
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Each user's position in a game is stored as a single integer `rank` (≥ 1) in the `game_stats` table. All other progression variables are **derived in code, never stored**:
 
-```
+| Variable                     | Formula                          |
+| ---------------------------- | -------------------------------- |
+| `stage` (1–5)                | `rank % 5 === 0 ? 5 : rank % 5`  |
+| `level` (cycle, starts at 1) | `Math.floor((rank - 1) / 5) + 1` |
+| `targetScore`                | `8 + 2 * level`                  |
+
+A round is **cleared** when `score ≥ targetScore`. On a clear, `rank` increments by 1.  
+Completing stage 5 (rank increment where old `rank % 5 === 0`) ends a full cycle: `current_level_score` is compared against `best_level_score`, updated if improved, then reset to `[0,0,0,0,0]`.
+
+### Points per challenge
+
+| Stage template origin | Points                        |
+| --------------------- | ----------------------------- |
+| Stage 1 or 2          | 2                             |
+| Stage 3               | 3                             |
+| Stage 4               | 4                             |
+| Stage 5 (mixed)       | inherits from origin template |
+
+### Relevant DB columns (`game_stats`)
+
+| Column                 | Type        | Description                                       |
+| ---------------------- | ----------- | ------------------------------------------------- |
+| `rank`                 | integer     | Source of truth for progression                   |
+| `current_level_score`  | smallint[5] | Score per stage in the current cycle              |
+| `best_level_score`     | smallint[5] | Best historic cycle (sum = all-time cycle record) |
+| `best_level_score_at`  | timestamptz | When the best cycle was set                       |
+| `high_score_per_stage` | smallint[5] | All-time record per individual stage              |
+
+The `record_game_session(p_user_id, p_game_id, p_score)` RPC runs the full evaluation transactionally on the server.
+
+## Supabase Migrations
+
+Migrations live in `supabase/migrations/`. Apply them via the Supabase dashboard SQL editor or `supabase db push` (requires Docker).
+
+## i18n
+
+Locale files: `src/i18n/locales/<locale>/<namespace>.json`  
+Supported locales: `es`, `en`, `fr`, `de`, `it`  
+Namespaces: `common`, `games`, `landing`
+
+## Project structure reference
+
+See [structure-arithmetixOrg.md](structure-arithmetixOrg.md) for the full app catalogue and SEO URL plan.

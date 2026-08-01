@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import type { ReactNode } from "react";
 import {
   BrowserRouter,
@@ -6,6 +6,7 @@ import {
   Route,
   Routes,
   useLocation,
+  useNavigate,
   useParams,
 } from "react-router-dom";
 
@@ -22,13 +23,14 @@ import { ProfilePage } from "@/apps/profile/ProfilePage";
 import { useAuth } from "@/auth/useAuth";
 import { Container } from "@/components/common/Container";
 import { useI18n, isSupportedLanguage } from "@/i18n/useI18n";
+import type { SupportedLanguage } from "@/i18n";
 
 function ClassificationPlaceholder() {
   return null;
 }
 
 interface LocaleAwareProps {
-  locale: "es" | "en";
+  locale: SupportedLanguage;
 }
 
 function RouteStatusPage() {
@@ -85,9 +87,52 @@ function OnboardingRoute({ locale }: LocaleAwareProps) {
 function LocalizedRoutes() {
   const { i18n } = useI18n();
   const location = useLocation();
+  const navigate = useNavigate();
   const { locale } = useParams();
+  const { isAuthenticated, profile, profileState } = useAuth();
+  const hasAppliedPreferredLocale = useRef(false);
 
   const safeLocale = locale && isSupportedLanguage(locale) ? locale : null;
+
+  useEffect(() => {
+    if (!safeLocale || hasAppliedPreferredLocale.current) {
+      return;
+    }
+
+    if (!isAuthenticated || profileState !== "ready") {
+      return;
+    }
+
+    const preferredLocale = profile?.preferredLocale;
+
+    hasAppliedPreferredLocale.current = true;
+
+    if (!preferredLocale || !isSupportedLanguage(preferredLocale)) {
+      return;
+    }
+
+    if (preferredLocale === safeLocale) {
+      return;
+    }
+
+    const nextPath = location.pathname.replace(
+      /^\/[a-z]{2}(?=\/|$)/,
+      `/${preferredLocale}`,
+    );
+
+    navigate(`${nextPath}${location.search}${location.hash}`, {
+      replace: true,
+    });
+  }, [
+    isAuthenticated,
+    location.hash,
+    location.pathname,
+    location.search,
+    navigate,
+    profile?.preferredLocale,
+    profileState,
+    safeLocale,
+  ]);
 
   useEffect(() => {
     if (safeLocale && i18n.language !== safeLocale) {

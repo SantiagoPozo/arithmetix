@@ -1,0 +1,90 @@
+{
+  "navigation": {
+    "label": "Navigation principale du jeu",
+    "home": "Accueil",
+    "welcome": "Utilisateur : {{name}}"
+  },
+  "timer": {
+    "title": "Compte à rebours",
+    "secondsLabel": "Secondes",
+    "start": "Jouer"
+  },
+  "workspace": {
+    "answerLabel": "Votre réponse",
+    "answerPlaceholder": "Saisissez votre résultat",
+    "submit": "Envoyer",
+    "scoreLabel": "Score : {{score}}"
+  },
+  "status": {
+    "ready": "Prêt à commencer",
+    "running": "Défi en cours ({{remaining}} s)",
+    "timeUp": "Temps écoulé. Appuyez sur démarrer pour une nouvelle manche."
+  },
+  "feedback": {
+    "waiting": "Appuyez sur démarrer pour commencer le défi.",
+    "invalid": "Saisissez une réponse numérique valide.",
+    "correct": "Correct. +1 point.",
+    "incorrect": "Incorrect. -2 points. Résultat attendu : {{solution}}"
+  },
+  "scoreboard": {
+    "title": "Tableau de score",
+    "score": "Score",
+    "level": "Niveau",
+    "stage": "Étape",
+    "correct": "Correct",
+    "wrong": "Faux",
+    "session": {
+      "title": "Votre session",
+      "summary": "{{points}} points en {{games}} parties.",
+      "best": "Meilleur score : {{points}} points.",
+      "levelStage": "Niveau {{level}}, Étape {{stage}}"
+    }
+  },
+  "operations": {
+    "title": "Rapport des operations",
+    "printAriaLabel": "Imprimer le rapport des operations",
+    "correctAriaLabel": "Reponse correcte",
+    "showButton": "Afficher les operations",
+    "hideButton": "Masquer les operations",
+    "empty": "Aucune operation n'a encore ete enregistree dans cette manche.",
+    "columns": {
+      "expression": "Expression",
+      "submitted": "Votre reponse",
+      "expected": "Reponse correcte",
+      "points": "Score"
+    }
+  },
+  "summary": {
+    "ariaLabel": "Résumé de la partie",
+    "lead": "Vous avez obtenu {{score}} points.",
+    "stageUp": "Vous montez d'étape.",
+    "stageAndLevelUp": "Vous montez d'étape et de niveau.",
+    "gamesPlayed": "Parties jouées :",
+    "accumulatedScore": "Points cumulés :",
+    "monthlyGamesPlayed": "Parties ce mois-ci :",
+    "highScore": "Meilleur score :",
+    "playAgain": "Rejouer",
+    "close": "Fermer"
+  },
+  "footer": {
+    "copyright": "Copyright arithmetix",
+    "license": "CC BY-NC-SA 4.0"
+  },
+  "pages": {
+    "integer": {
+      "title": "Opérations sur les entiers",
+      "subtitle": "Entraînez-vous aux additions, soustractions, multiplications et divisions avec des entiers.",
+      "expression": "-8 + 3\\times(5 - 2)"
+    },
+    "equations": {
+      "title": "Équations simples",
+      "subtitle": "Résolvez des équations du premier degré et vérifiez votre raisonnement.",
+      "expression": "2x - 7 = 11"
+    },
+    "order": {
+      "title": "Ordre des opérations",
+      "subtitle": "Évaluez des expressions en respectant les parenthèses, les puissances et la priorité des opérateurs.",
+      "expression": "6 + 2^2\\times(9 - 5)"
+    }
+  }
+}

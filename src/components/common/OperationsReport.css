@@ -1,0 +1,138 @@
+.operations-report__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1040;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(12, 18, 22, 0.35);
+  backdrop-filter: blur(6px);
+}
+
+.operations-report {
+  width: min(920px, 94vw);
+  max-height: calc(100vh - 2rem);
+  overflow: auto;
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+  background: var(--color-panel);
+  box-shadow: 0 22px 42px rgba(8, 12, 14, 0.24);
+  padding: 1rem;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.operations-report__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+}
+
+.operations-report__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.operations-report__title {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.operations-report__close-button {
+  min-width: 2.75rem;
+  padding-inline: 0.8rem;
+  line-height: 1;
+  font-size: 1.2rem;
+}
+
+.operations-report__empty {
+  margin: 0;
+  color: var(--color-ink-soft);
+}
+
+.operations-report__table-wrap {
+  overflow-x: auto;
+}
+
+.operations-report__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.operations-report__table th,
+.operations-report__table td {
+  border-bottom: 1px solid var(--color-line);
+  padding: 0.55rem 0.5rem;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.operations-report__table th {
+  color: var(--color-ink-soft);
+  font-weight: 700;
+}
+
+.operations-report__expression {
+  margin: 0;
+  min-width: 5rem;
+}
+
+.operations-report__submitted-answer {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.operations-report__check {
+  color: #1b8b4f;
+  font-size: 0.82rem;
+}
+
+.operations-report__score-delta {
+  font-weight: 700;
+}
+
+.operations-report__score-delta--positive {
+  color: #1b8b4f;
+}
+
+.operations-report__score-delta--negative {
+  color: #b2484a;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .operations-report__backdrop {
+    position: static;
+    padding: 0;
+    background: transparent;
+    backdrop-filter: none;
+  }
+
+  .operations-report,
+  .operations-report * {
+    visibility: visible;
+  }
+
+  .operations-report {
+    position: absolute;
+    inset: 0;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+  }
+
+  .operations-report__close-button {
+    display: none;
+  }
+
+  .operations-report__header .button {
+    display: none;
+  }
+}

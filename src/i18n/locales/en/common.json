@@ -5,7 +5,10 @@
   "language": {
     "label": "Language",
     "es": "Spanish",
-    "en": "English"
+    "en": "English",
+    "fr": "French",
+    "de": "German",
+    "it": "Italian"
   },
   "actions": {
     "playNow": "Play now",

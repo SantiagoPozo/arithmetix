@@ -8,12 +8,13 @@ import { useAuth } from "@/auth/useAuth";
 import { Button } from "@/components/common/Button";
 import { Container } from "@/components/common/Container";
 import { SessionSummary } from "@/components/common/SessionSummary";
+import type { SupportedLanguage } from "@/i18n";
 import { useI18n } from "@/i18n/useI18n";
 
 import "./OnboardingPage.css";
 
 interface OnboardingPageProps {
-  locale: "es" | "en";
+  locale: SupportedLanguage;
 }
 
 const MIN_ALIAS_LENGTH = 3;

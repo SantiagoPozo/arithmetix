@@ -7,13 +7,12 @@
   "timer": {
     "title": "Countdown",
     "secondsLabel": "Seconds",
-    "start": "Start countdown and game"
+    "start": "Play"
   },
   "workspace": {
-    "challengeTitle": "Expression to solve",
     "answerLabel": "Your answer",
     "answerPlaceholder": "Type your result",
-    "submit": "Submit answer",
+    "submit": "Submit",
     "scoreLabel": "Score: {{score}}"
   },
   "status": {
@@ -30,8 +29,42 @@
   "scoreboard": {
     "title": "Scoreboard",
     "score": "Score",
+    "level": "Level",
+    "stage": "Stage",
     "correct": "Correct",
-    "wrong": "Wrong"
+    "wrong": "Wrong",
+    "session": {
+      "title": "Your session",
+      "summary": "{{points}} points in {{games}} games.",
+      "best": "Best score: {{points}} points.",
+      "levelStage": "Level {{level}}, Stage {{stage}}"
+    }
+  },
+  "operations": {
+    "title": "Operations report",
+    "printAriaLabel": "Print operations report",
+    "correctAriaLabel": "Correct answer",
+    "showButton": "Show operations",
+    "hideButton": "Hide operations",
+    "empty": "No operations have been recorded in this round yet.",
+    "columns": {
+      "expression": "Expression",
+      "submitted": "Your answer",
+      "expected": "Correct answer",
+      "points": "Score"
+    }
+  },
+  "summary": {
+    "ariaLabel": "Session summary",
+    "lead": "You scored {{score}} points.",
+    "stageUp": "Stage up.",
+    "stageAndLevelUp": "Stage and level up.",
+    "gamesPlayed": "Games played:",
+    "accumulatedScore": "Accumulated points:",
+    "monthlyGamesPlayed": "Games this month:",
+    "highScore": "Best score:",
+    "playAgain": "Play again",
+    "close": "Close"
   },
   "footer": {
     "copyright": "Copyright arithmetix",

@@ -1,20 +1,19 @@
 {
   "navigation": {
-    "label": "Navegacion principal de juego",
+    "label": "Navegación principal de juego",
     "home": "Inicio",
     "welcome": "Usuario: {{name}}"
   },
   "timer": {
-    "title": "Cuenta atras",
+    "title": "Cuenta atrás",
     "secondsLabel": "Segundos",
-    "start": "Iniciar cuenta y juego"
+    "start": "Jugar"
   },
   "workspace": {
-    "challengeTitle": "Operacion a resolver",
     "answerLabel": "Tu respuesta",
     "answerPlaceholder": "Escribe el resultado",
-    "submit": "Enviar respuesta",
-    "scoreLabel": "Puntuacion: {{score}}"
+    "submit": "Enviar",
+    "scoreLabel": "Puntuación: {{score}}"
   },
   "status": {
     "ready": "Listo para comenzar",
@@ -23,15 +22,49 @@
   },
   "feedback": {
     "waiting": "Pulsa iniciar para comenzar el reto.",
-    "invalid": "Introduce una respuesta numerica valida.",
+    "invalid": "Introduce una respuesta numérica válida.",
     "correct": "Correcto. +1 punto.",
     "incorrect": "Incorrecto. -2 puntos. Resultado esperado: {{solution}}"
   },
   "scoreboard": {
     "title": "Marcador",
-    "score": "Puntuacion",
+    "score": "Puntuación",
+    "level": "Nivel",
+    "stage": "Fase",
     "correct": "Aciertos",
-    "wrong": "Errores"
+    "wrong": "Errores",
+    "session": {
+      "title": "Tu sesión",
+      "summary": "{{points}} puntos en {{games}} partidas.",
+      "best": "Mejor puntuación: {{points}} puntos.",
+      "levelStage": "Nivel {{level}}, Fase {{stage}}"
+    }
+  },
+  "operations": {
+    "title": "Informe de operaciones",
+    "printAriaLabel": "Imprimir informe de operaciones",
+    "correctAriaLabel": "Respuesta correcta",
+    "showButton": "Mostrar operaciones",
+    "hideButton": "Ocultar operaciones",
+    "empty": "Todavía no hay operaciones registradas en esta partida.",
+    "columns": {
+      "expression": "Operación",
+      "submitted": "Tu respuesta",
+      "expected": "Resultado correcto",
+      "points": "Puntuación"
+    }
+  },
+  "summary": {
+    "ariaLabel": "Resumen de partida",
+    "lead": "Has hecho {{score}} puntos.",
+    "stageUp": "Subes de fase.",
+    "stageAndLevelUp": "Subes de fase y nivel.",
+    "gamesPlayed": "Partidas jugadas:",
+    "accumulatedScore": "Puntos acumulados:",
+    "monthlyGamesPlayed": "Partidas este mes:",
+    "highScore": "Mejor puntuación:",
+    "playAgain": "Jugar de nuevo",
+    "close": "Cerrar"
   },
   "footer": {
     "copyright": "Copyright arithmetix",
@@ -40,7 +73,7 @@
   "pages": {
     "integer": {
       "title": "Operaciones con enteros",
-      "subtitle": "Practica sumas, restas, multiplicaciones y divisiones con numeros enteros.",
+      "subtitle": "Practica sumas, restas, multiplicaciones y divisiones con números enteros.",
       "expression": "-8 + 3\\times(5 - 2)"
     },
     "equations": {
@@ -50,7 +83,7 @@
     },
     "order": {
       "title": "Orden de operaciones",
-      "subtitle": "Evalua expresiones respetando parentesis, potencias y prioridad de operadores.",
+      "subtitle": "Evalúa expresiones respetando paréntesis, potencias y prioridad de operadores.",
       "expression": "6 + 2^2\\times(9 - 5)"
     }
   }

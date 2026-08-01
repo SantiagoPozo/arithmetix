@@ -3,10 +3,11 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 
 import { useAuth } from "@/auth/useAuth";
 import { Container } from "@/components/common/Container";
+import type { SupportedLanguage } from "@/i18n";
 import { useI18n } from "@/i18n/useI18n";
 
 interface OAuthCallbackPageProps {
-  locale: "es" | "en";
+  locale: SupportedLanguage;
 }
 
 export function OAuthCallbackPage({ locale }: OAuthCallbackPageProps) {
@@ -38,7 +39,10 @@ export function OAuthCallbackPage({ locale }: OAuthCallbackPageProps) {
               >
                 {t("common:actions.tryAgain")}
               </Link>
-              <Link className="button button--primary button--md" to={`/${locale}`}>
+              <Link
+                className="button button--primary button--md"
+                to={`/${locale}`}
+              >
                 {t("common:actions.goHome")}
               </Link>
             </div>
