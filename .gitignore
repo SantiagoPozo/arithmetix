@@ -25,3 +25,7 @@ dist-ssr
 *.md
 *.sql
 supabase-remote-access-report-*.json
+!README.md
+!CLAUDE.md
+!supabase/migrations/*.sql
+!docs/*.md

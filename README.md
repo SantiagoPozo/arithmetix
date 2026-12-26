@@ -66,4 +66,4 @@ Namespaces: `common`, `games`, `landing`
 
 ## Project structure reference
 
-See [structure-arithmetixOrg.md](structure-arithmetixOrg.md) for the full app catalogue and SEO URL plan.
+See [docs/structure-arithmetixOrg.md](docs/structure-arithmetixOrg.md) for the full app catalogue and SEO URL plan.
