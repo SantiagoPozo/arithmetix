@@ -22,7 +22,7 @@ Un **ciclo** son las cinco fases de un nivel.
 
 La web llama a `record_game_session(p_user_id, p_game_id, p_score)`, que lo hace todo en un solo paso:
 
-1. Comprueba que `p_user_id` es el usuario conectado.
+1. Comprueba que `p_user_id` es el usuario conectado. Si la puntuación es negativa, la trata como 0.
 2. Si la puntuación alcanza el objetivo, suma 1 a `rank`.
 3. Guarda la puntuación de la fase en `current_level_score`.
 4. Si supera el récord de esa fase, actualiza `high_score_per_stage`.
