@@ -6,6 +6,7 @@ import {
   faArrowUp,
   faCalendarDays,
   faChartLine,
+  faFaceFrown,
   faGamepad,
   faLayerGroup,
   faMedal,
@@ -511,7 +512,7 @@ export function GamePracticePage({
               <FontAwesomeIcon
                 aria-hidden="true"
                 className="game-page__summary-icon"
-                icon={faTrophy}
+                icon={score <= 0 ? faFaceFrown : faTrophy}
               />
               <strong>{t("games:summary.lead", { score })}</strong>
               {summaryModalData.progression === "stage" && (

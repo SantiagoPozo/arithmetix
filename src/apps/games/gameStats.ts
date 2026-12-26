@@ -133,9 +133,8 @@ export async function getGameSessionStats(
     currentLevelScore,
     highScorePerStage,
     gamesPlayed: data.games_played,
-    accumulatedScore:
-      sumAccumulatedByPeriod(data.monthly_stats) +
-      sumAccumulatedByPeriod(data.yearly_history),
+    // Each game is stored in both the monthly and the yearly totals: add only one.
+    accumulatedScore: sumAccumulatedByPeriod(data.yearly_history),
     monthlyGamesPlayed: Number(
       data.monthly_stats?.[currentMonthKey()]?.games_played ?? 0,
     ),

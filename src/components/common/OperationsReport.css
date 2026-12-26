@@ -103,36 +103,78 @@
   color: #b2484a;
 }
 
+/* Al imprimir con el informe abierto, solo sale el informe. */
 @media print {
-  body * {
-    visibility: hidden;
+  /* Oculta todo lo que no sea el informe ni lo contenga. */
+  body:has(.operations-report)
+    *:not(:has(.operations-report)):not(.operations-report):not(
+      .operations-report *
+    ) {
+    display: none;
   }
 
-  .operations-report__backdrop {
+  /* Quita ancho, márgenes y adornos a los elementos que lo contienen. */
+  body:has(.operations-report),
+  body:has(.operations-report) *:has(.operations-report) {
+    display: block;
+    place-items: normal;
     position: static;
+    width: auto;
+    min-height: 0;
+    margin: 0;
     padding: 0;
-    background: transparent;
+    border: none;
+    background: none;
+    box-shadow: none;
     backdrop-filter: none;
   }
 
-  .operations-report,
-  .operations-report * {
-    visibility: visible;
-  }
-
+  /* Sin altura máxima: un informe largo continúa en la página siguiente. */
   .operations-report {
-    position: absolute;
-    inset: 0;
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    max-height: none;
+    margin: 0 auto;
+    overflow: visible;
+    padding: 0;
     border: none;
     border-radius: 0;
-    padding: 0;
+    background: none;
+    box-shadow: none;
   }
 
-  .operations-report__close-button {
+  .operations-report__header {
+    margin-bottom: 0.5rem;
+  }
+
+  .operations-report__actions {
     display: none;
   }
 
-  .operations-report__header .button {
-    display: none;
+  .operations-report__table-wrap {
+    overflow: visible;
+  }
+
+  /* Columnas estrechas: cada una ocupa solo lo que necesita. */
+  .operations-report__table {
+    width: auto;
+    max-width: 100%;
+    font-size: 10pt;
+  }
+
+  .operations-report__table th,
+  .operations-report__table td {
+    padding: 0.3rem 1.2rem 0.3rem 0;
+  }
+
+  .operations-report__table th {
+    max-width: 6rem;
+    vertical-align: bottom;
+  }
+
+  /* No parte una fila entre dos páginas. */
+  .operations-report__table tr {
+    break-inside: avoid;
   }
 }

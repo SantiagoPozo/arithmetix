@@ -6,9 +6,7 @@ Lista de problemas encontrados. Al resolver uno, se pasa a «Resueltos» con la 
 
 ### Afectan al jugador
 
-- [ ] **Puntuación acumulada duplicada.** `record_game_session` suma cada partida en el mes y también en el año, y `src/apps/games/gameStats.ts` suma los dos totales. Resultado: aproximadamente el doble de lo real.
 - [ ] **Divisiones no exactas en operaciones combinadas.** La fase 4 (y la 5, que la incluye) puede generar divisiones como 7 ÷ 3, que obligan a escribir unos seis decimales. Está en `src/apps/games/orderOperationsChallenges.ts`.
-- [ ] **Trofeo con puntuación 0 o negativa.** En el resumen de final de partida, el icono junto a «Has hecho X puntos» es siempre una copa. Si la puntuación es 0 o menor, debe aparecer una cara triste. El trofeo de «Mejor puntuación» no cambia. Está en `src/apps/games/GamePracticePage.tsx`.
 
 ### Antes de publicar la clasificación
 
@@ -31,3 +29,6 @@ Lista de problemas encontrados. Al resolver uno, se pasa a «Resueltos» con la 
 - [x] **2026-12-26. Guardar partidas en nombre de otro usuario.** `record_game_session` no comprobaba quién la llamaba. Migración `20261226120000_secure_record_game_session.sql`, aplicada en Supabase. Confirmado jugando varias partidas con una cuenta real.
 - [x] **2026-12-26. Faltaba la migración que crea las tablas.** Creada `20260701000000_initial_schema.sql` a partir de la base real y anotada en Supabase como ya aplicada, sin ejecutarla.
 - [x] **2026-12-26. Las partidas con puntuación negativa no se guardaban.** Ahora se guardan como 0. Migración `20261226130000_save_negative_scores_as_zero.sql`, aplicada en Supabase. Confirmado jugando una partida con -8 puntos.
+- [x] **2026-12-26. Puntuación acumulada duplicada.** La web sumaba los totales por mes y por año, que contienen las mismas partidas. Ahora suma solo los anuales. Confirmado jugando.
+- [x] **2026-12-26. Trofeo con puntuación 0 o negativa.** Ahora aparece una cara triste. Confirmado jugando.
+- [x] **2026-12-26. Informe de operaciones mal impreso.** Era demasiado ancho y, si era largo, se cortaba en la primera página. Ahora tiene columnas estrechas y continúa en las páginas siguientes. Confirmado en el navegador.
